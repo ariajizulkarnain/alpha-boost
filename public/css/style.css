@@ -1,0 +1,481 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4faff;
+    color: #102544;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 3px 20px rgba(0, 145, 255, 0.10);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    width: 90%;
+    margin: auto;
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: #0755b8;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #00bfff;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: #344b68;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #009dff;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-login,
+.btn-register {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.btn-login {
+    border: 1px solid #00aaff;
+    color: #087de0;
+}
+
+.btn-register {
+    color: white;
+    background: linear-gradient(135deg, #087bff, #00d4ff);
+    box-shadow: 0 4px 15px rgba(0, 174, 255, 0.25);
+}
+
+/* HERO */
+.hero {
+    padding: 90px 0;
+    background:
+        radial-gradient(circle at 85% 40%, #c8f2ff 0, transparent 30%),
+        linear-gradient(120deg, #eaf7ff, #ffffff);
+}
+
+.hero-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.tagline {
+    display: inline-block;
+    color: #008de8;
+    background: #dff5ff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 4vw, 54px);
+    line-height: 1.15;
+    font-weight: 900;
+    color: #102544;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #008cff;
+    text-shadow: 0 0 18px rgba(0, 191, 255, 0.25);
+}
+
+.hero-content p {
+    color: #647994;
+    font-size: 16px;
+    max-width: 500px;
+    margin-bottom: 28px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(120deg, #006dff, #00cfff);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(0, 170, 255, 0.3);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 170, 255, 0.45);
+}
+
+.hero-info {
+    display: flex;
+    gap: 25px;
+    margin-top: 28px;
+    color: #4f6c8d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* HERO ART */
+.hero-art {
+    min-height: 350px;
+    border-radius: 28px;
+    background: linear-gradient(140deg, #006bdf, #00cfff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 153, 255, 0.25);
+}
+
+.neon-circle {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.2);
+}
+
+.diamond {
+    font-size: 115px;
+    z-index: 1;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.7));
+}
+
+.art-text {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    z-index: 1;
+}
+
+.art-subtitle {
+    color: #d9f7ff;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+    z-index: 1;
+}
+
+/* SECTION */
+.games-section,
+.features {
+    padding: 85px 5%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading > span {
+    color: #009dff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin: 10px 0;
+    color: #102544;
+}
+
+.section-heading h2 span {
+    color: #008dff;
+}
+
+.section-heading p {
+    color: #71839a;
+}
+
+/* PRODUCT GRID */
+.game-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.game-card {
+    background: white;
+    border: 1px solid #d9efff;
+    border-radius: 17px;
+    padding: 27px 20px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 145, 255, 0.07);
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+    border-color: #00bfff;
+    box-shadow: 0 10px 28px rgba(0, 170, 255, 0.17);
+}
+
+/* UKURAN GAMBAR PRODUK */
+.game-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #dff5ff, #b4eaff);
+    font-size: 38px;
+    box-shadow: 0 0 18px rgba(0, 191, 255, 0.15);
+    flex-shrink: 0;
+}
+
+.game-icon img {
+    width: 100%;
+    height: 100%;
+    max-width: 75px;
+    max-height: 75px;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+}
+
+.game-icon span {
+    font-size: 38px;
+}
+
+.game-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #008de8;
+    background: #e4f7ff;
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+
+.game-card h3 {
+    margin-top: 12px;
+    font-size: 20px;
+    color: #12345a;
+}
+
+.game-card p {
+    color: #8090a4;
+    font-size: 14px;
+    margin: 5px 0 15px;
+}
+
+.product-price {
+    color: #087de0;
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.product-button {
+    display: block;
+    padding: 11px;
+    color: white;
+    background: linear-gradient(120deg, #087bff, #00cfff);
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.product-button:hover {
+    box-shadow: 0 0 18px rgba(0, 191, 255, 0.4);
+}
+
+/* FEATURES */
+.feature-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px 25px;
+    background: white;
+    border: 1px solid #d9efff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 145, 255, 0.06);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #00bfff;
+}
+
+.feature-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: #087de0;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #71839a;
+    font-size: 14px;
+}
+
+/* CTA */
+.cta {
+    padding: 70px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, #e2f6ff, #f5fbff);
+}
+
+.cta h2 {
+    color: #087de0;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #71839a;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+footer {
+    background: #102b4e;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+footer .logo {
+    color: white;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+footer .logo span {
+    color: #00cfff;
+}
+
+footer p {
+    color: #c5ddf3;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .hero-container {
+        gap: 30px;
+    }
+
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 650px) {
+    .nav-container {
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-art {
+        min-height: 280px;
+    }
+
+    .hero-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .game-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .cta h2 {
+        font-size: 25px;
+    }
+}
