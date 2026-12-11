@@ -18,9 +18,9 @@ class Database
             $parts = parse_url($databaseUrl);
             $this->host     = $parts['host'] ?? 'localhost';
             $this->port     = $parts['port'] ?? '5432';
-            $this->dbname   = isset($parts['path']) ? ltrim($parts['path'], '/') : 'railway';
-            $this->username = $parts['user'] ?? 'postgres';
-            $this->password = $parts['pass'] ?? '';
+            $this->dbname   = isset($parts['path']) ? urldecode(ltrim($parts['path'], '/')) : 'railway';
+            $this->username = isset($parts['user']) ? urldecode($parts['user']) : 'postgres';
+            $this->password = isset($parts['pass']) ? urldecode($parts['pass']) : '';
         } else {
             $this->host     = getenv('PGHOST') ?: 'localhost';
             $this->port     = getenv('PGPORT') ?: '5432';
@@ -37,15 +37,15 @@ class Database
         try {
             $dsn = "pgsql:host={$this->host};port={$this->port};dbname={$this->dbname}";
 
+            // Aktifkan SSL otomatis lewat DSN saat berjalan di cloud (bukan localhost)
+            if ($this->host !== 'localhost' && $this->host !== '127.0.0.1') {
+                $dsn .= ";sslmode=require";
+            }
+
             $options = [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             ];
-
-            // Aktifkan SSL otomatis saat berjalan di cloud (bukan localhost)
-            if ($this->host !== 'localhost' && $this->host !== '127.0.0.1') {
-                $options[PDO::PGSQL_ATTR_SSL_MODE] = PDO::SSLMODE_REQUIRE;
-            }
 
             $this->connection = new PDO(
                 $dsn,
